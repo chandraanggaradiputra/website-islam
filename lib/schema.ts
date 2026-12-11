@@ -34,11 +34,13 @@ export function getKajianJsonLd(kajian: WPKajian, masjid?: WPMasjid | null) {
   const masjidRelated = kajian.acf?.masjid_terkait as unknown as { title?: { rendered?: string } } | undefined;
   const masjidName =
     masjid?.title?.rendered ||
-    (typeof kajian.acf?.masjid_terkait === 'object' && kajian.acf.masjid_terkait !== null
+    (typeof kajian.acf?.masjid_terkait === 'object' && kajian.acf.masjid_terkait !== null && !Array.isArray(kajian.acf.masjid_terkait)
       ? masjidRelated?.title?.rendered
-      : 'Masjid di Banten');
+      : undefined) ||
+    'Masjid di Banten';
 
   const masjidAddress = masjid?.acf?.alamat_lengkap || 'Provinsi Banten, Indonesia';
+  const addressLocality = masjid?.acf?.kota_kabupaten || kajian.acf?.kota_kabupaten || 'Banten';
 
   // Format tanggal ISO jika tersedia
   const startDate = kajian.acf?.tanggal_kajian
@@ -68,6 +70,7 @@ export function getKajianJsonLd(kajian: WPKajian, masjid?: WPMasjid | null) {
       address: {
         '@type': 'PostalAddress',
         streetAddress: masjidAddress,
+        addressLocality,
         addressRegion: 'Banten',
         addressCountry: 'ID',
       },
@@ -101,6 +104,7 @@ export function getMasjidJsonLd(masjid: WPMasjid) {
     address: {
       '@type': 'PostalAddress',
       streetAddress: masjid.acf?.alamat_lengkap || 'Provinsi Banten',
+      ...(masjid.acf?.kota_kabupaten ? { addressLocality: masjid.acf.kota_kabupaten } : {}),
       addressRegion: 'Banten',
       addressCountry: 'ID',
     },

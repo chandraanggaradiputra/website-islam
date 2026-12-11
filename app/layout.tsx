@@ -31,7 +31,7 @@ export const metadata: Metadata = {
     template: "%s - Banten Mengaji",
   },
   description: "Pusat informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di seluruh Provinsi Banten.",
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://maschandigital.id'),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://banten-mengaji.vercel.app'),
   manifest: '/manifest.webmanifest',
   appleWebApp: {
     capable: true,

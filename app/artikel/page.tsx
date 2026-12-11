@@ -9,9 +9,13 @@ export const revalidate = 60;
 export const metadata: Metadata = {
   title: 'Catatan & Ringkasan Faedah Kajian | Banten Mengaji',
   description: "Kumpulan intisari ilmu syar'i dan faedah tholabul 'ilmi dari kajian Islam bermanhaj Salaf di masjid-masjid se-Provinsi Banten.",
+  alternates: {
+    canonical: '/artikel',
+  },
   openGraph: {
     title: 'Catatan & Ringkasan Faedah Kajian | Banten Mengaji',
     description: "Kumpulan intisari ilmu syar'i dan faedah tholabul 'ilmi dari kajian Islam bermanhaj Salaf di masjid-masjid se-Provinsi Banten.",
+    url: '/artikel',
   },
 };
 
