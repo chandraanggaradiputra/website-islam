@@ -139,14 +139,15 @@ export default async function SingleKajianPage({ params }: { params: Promise<{ s
         <div className="lg:col-span-5 lg:sticky lg:top-24">
           <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
             {featured_media_url ? (
-              <div className="relative w-full aspect-[9/16] bg-slate-100 dark:bg-slate-800">
+              <div className="relative w-full bg-slate-100 dark:bg-slate-800">
                 <Image
                   src={featured_media_url}
                   alt={decodeHtmlEntities(title.rendered)}
-                  fill
+                  width={1080}
+                  height={1920}
                   priority
                   sizes="(max-width: 1024px) 100vw, 440px"
-                  className="object-cover"
+                  className="w-full h-auto block"
                   placeholder="blur"
                   blurDataURL={SHIMMER_BLUR_DATA_URL}
                 />
