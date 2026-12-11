@@ -10,7 +10,8 @@ import { CalendarButton } from '@/components/kajian/CalendarButton';
 import { ShareButton } from '@/components/ui/ShareButton';
 import { CopyWhatsAppButton } from '@/components/kajian/CopyWhatsAppButton';
 import { stripHtmlToWhatsAppText, formatWhatsAppText, generateDefaultKajianBroadcast, decodeHtmlEntities } from '@/lib/utils/whatsappText';
-import { Calendar, MapPin, User, ArrowLeft, Book, AlertCircle, CheckCircle2, Video, MessageSquareShare } from 'lucide-react';
+import { Calendar, MapPin, User, ArrowLeft, Book, BookOpen, Building2, ArrowRight, AlertCircle, CheckCircle2, Video, MessageSquareShare } from 'lucide-react';
+import { KajianDetailTabs } from '@/components/kajian/KajianDetailTabs';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { isKajianExpired, isKajianJustFinished, getKajianCatatanFaedah } from '@/lib/kajian';
 import { parseStreamingUrl } from '@/lib/utils/streamingUrl';
@@ -126,30 +127,46 @@ export default async function SingleKajianPage({ params }: { params: Promise<{ s
       });
 
   return (
-    <div className="max-w-4xl mx-auto space-y-6">
+    <div className="max-w-6xl mx-auto space-y-6 pb-12">
       <JsonLd data={kajianSchema} />
       <Link href="/jadwal-kajian" className="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-[#093c96] dark:text-slate-400 dark:hover:text-blue-400 transition-colors min-h-[44px] px-2 rounded-lg mb-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#093c96]">
         <ArrowLeft className="w-4 h-4" aria-hidden="true" />
         <span>Kembali ke Jadwal</span>
       </Link>
 
-      <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
-        {featured_media_url && (
-          <div className="w-full h-64 md:h-96 relative bg-slate-100 dark:bg-slate-800">
-            <Image
-              src={featured_media_url}
-              alt={title.rendered}
-              fill
-              priority
-              sizes="(max-width: 768px) 100vw, 896px"
-              className="object-contain"
-              placeholder="blur"
-              blurDataURL={SHIMMER_BLUR_DATA_URL}
-            />
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        {/* Kolom Kiri: Poster Kajian Rasio 9:16 */}
+        <div className="lg:col-span-5 lg:sticky lg:top-24">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden shadow-xs">
+            {featured_media_url ? (
+              <div className="relative w-full aspect-[9/16] bg-slate-100 dark:bg-slate-800">
+                <Image
+                  src={featured_media_url}
+                  alt={decodeHtmlEntities(title.rendered)}
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover"
+                  placeholder="blur"
+                  blurDataURL={SHIMMER_BLUR_DATA_URL}
+                />
+              </div>
+            ) : (
+              <div className="relative w-full aspect-[9/16] bg-gradient-to-br from-[#093c96] via-[#072d73] to-slate-900 flex flex-col items-center justify-center p-8 text-center text-white">
+                <div className="p-4 rounded-2xl bg-white/10 border border-white/15 mb-4">
+                  <BookOpen className="w-12 h-12 text-blue-200" aria-hidden="true" />
+                </div>
+                <p className="text-sm font-semibold text-blue-100">Poster Kajian</p>
+                <p className="text-xs text-blue-200/80 mt-1 max-w-[220px]">
+                  {decodeHtmlEntities(title.rendered)}
+                </p>
+              </div>
+            )}
           </div>
-        )}
+        </div>
 
-        <div className="p-6 md:p-8">
+        {/* Kolom Kanan: Detail Kajian dalam 2 Tab */}
+        <div className="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-xs">
           <div className="flex flex-wrap gap-2 mb-4">
             {isSelesai ? (
               hasStreaming ? (
@@ -216,139 +233,179 @@ export default async function SingleKajianPage({ params }: { params: Promise<{ s
             {decodeHtmlEntities(title.rendered)}
           </h1>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8 bg-slate-50 dark:bg-slate-950 p-6 rounded-xl border border-slate-100 dark:border-slate-800">
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <User className="w-5 h-5 text-slate-400 mt-0.5" />
-                <div>
-                  <p className="text-sm text-slate-500">Pemateri</p>
-                  <p className="font-semibold text-slate-900 dark:text-white">{acf?.nama_ustadz || 'Asatidz'}</p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <Book className="w-5 h-5 text-slate-400 mt-0.5" />
-                <div>
-                  <p className="text-sm text-slate-500">Kitab Bahasan</p>
-                  <p className="font-medium text-slate-900 dark:text-white">{acf?.kitab_bahasan || '-'}</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              <div className="flex items-start gap-3">
-                <Calendar className="w-5 h-5 text-slate-400 mt-0.5" />
-                <div>
-                  <p className="text-sm text-slate-500">Waktu</p>
-                  <p className="font-medium text-slate-900 dark:text-white">
-                    {isRutin ? `Setiap ${acf?.hari_kajian || ''}` : (tanggalKajianDisplay || formatTanggalIndo(acf?.tanggal_kajian))}
-                  </p>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
-                    {wktKeterangan}
-                  </p>
-                </div>
-              </div>
-              <div className="flex items-start gap-3">
-                <MapPin className="w-5 h-5 text-slate-400 mt-0.5" />
-                <div>
-                  <p className="text-sm text-slate-500">Lokasi</p>
-                  {finalMasjidSlug ? (
-                    <Link href={`/masjid/${finalMasjidSlug}`} className="font-medium text-[#093c96] dark:text-blue-400 hover:underline block">
-                      {finalMasjidName}
-                    </Link>
-                  ) : (
-                    <p className="font-medium text-slate-900 dark:text-white block">{finalMasjidName}</p>
-                  )}
-                  {finalMasjidAlamat && (
-                    <p className="text-xs text-slate-500 mt-1">{finalMasjidAlamat}</p>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-3 mb-8 pb-8 border-b border-slate-200 dark:border-slate-800">
-            {!isSelesai && <CalendarButton kajian={kajian} masjid={finalMasjid} />}
-            {!isSelesai && <CopyWhatsAppButton textToCopy={finalWhatsAppText} title={decodeHtmlEntities(title.rendered)} />}
-            <ShareButton
-              title={decodeHtmlEntities(title.rendered)}
-              text={`Bersama: ${acf?.nama_ustadz ? decodeHtmlEntities(acf.nama_ustadz) : 'Asatidz'}\nLokasi: ${finalMasjidName}\nWaktu: ${isRutin ? 'Setiap ' + (acf?.hari_kajian || '') : (tanggalKajianDisplay || formatTanggalIndo(acf?.tanggal_kajian))} jam ${acf?.jam_mulai || ''}`}
-              url=""
-            />
-          </div>
-
-          {/* Pemutar Video Rekaman / Siaran Streaming Multi-Platform (YouTube, Facebook, dsb.) */}
-          {hasStreaming && (
-            <div className="mb-8">
-              <div className="flex items-center gap-2 mb-2">
-                <Video className="w-5 h-5 text-[#093c96] dark:text-blue-400" />
-                <h2 className="font-bold text-lg text-slate-900 dark:text-white">
-                  {isSelesai ? 'Rekaman Video Kajian' : 'Siaran Live / Streaming Kajian'}
-                </h2>
-              </div>
-              <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
-                {isSelesai
-                  ? 'Mari simak kembali rekaman dokumentasi dan pembahasan faedah ilmu dari kajian ini:'
-                  : 'Saksikan siaran langsung kajian melalui pemutar di bawah ini:'}
-              </p>
-              <KajianVideoPlayer url={acf?.link_streaming} title={`Video Kajian: ${decodeHtmlEntities(title.rendered)}`} />
-            </div>
-          )}
-
-          {/* Seksi Konten: Catatan & Ringkasan Faedah Kajian (Kajian Selesai) ATAU Informasi & Teks Siaran WhatsApp (Kajian Berjalan) */}
-          {isSelesai ? (
-            // Untuk kajian selesai: HANYA tampilkan jika ada catatan faedah dari DKM (tanpa teks jadwal lama dan tanpa tombol salin WA)
-            catatanFaedahText ? (
-              <div className={hasStreaming ? 'mt-8 pt-6 border-t border-slate-200 dark:border-slate-800' : 'mt-8 pt-6 border-t border-slate-200 dark:border-slate-800'}>
-                <div className="flex items-center gap-2 mb-4">
-                  <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-xs">
-                    <Book className="w-4 h-4" />
-                  </div>
-                  <h2 className="font-bold text-lg text-slate-900 dark:text-white">
-                    Catatan &amp; Ringkasan Faedah Kajian
-                  </h2>
-                </div>
-
-                <div dir="ltr" className="p-5 sm:p-6 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-sm sm:text-base text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed font-sans text-left [unicode-bidi:plaintext]">
-                  {catatanFaedahText}
-                </div>
-              </div>
-            ) : null
-          ) : (
-            // Untuk kajian aktif/mendatang: Tampilkan teks informasi siaran WhatsApp
-            (content.rendered || acf?.catatan_faedah) ? (
-              <div className={hasStreaming ? 'mt-8 pt-6 border-t border-slate-200 dark:border-slate-800' : 'mt-8 pt-6 border-t border-slate-200 dark:border-slate-800'}>
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                  <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-xs">
-                      <MessageSquareShare className="w-4 h-4" />
+          <KajianDetailTabs
+            tab1Content={
+              <div className="space-y-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 bg-slate-50 dark:bg-slate-950 p-5 sm:p-6 rounded-xl border border-slate-100 dark:border-slate-800">
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <User className="w-5 h-5 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+                      <div>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">Pemateri</p>
+                        <p className="font-semibold text-slate-900 dark:text-white">{acf?.nama_ustadz || 'Asatidz'}</p>
+                      </div>
                     </div>
-                    <h2 className="font-bold text-lg text-slate-900 dark:text-white">
-                      Informasi &amp; Teks Siaran WhatsApp
-                    </h2>
+                    <div className="flex items-start gap-3">
+                      <Book className="w-5 h-5 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+                      <div>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">Kitab Bahasan</p>
+                        <p className="font-medium text-slate-900 dark:text-white">{acf?.kitab_bahasan || '-'}</p>
+                      </div>
+                    </div>
                   </div>
-                  <CopyWhatsAppButton
-                    textToCopy={finalWhatsAppText}
-                    title={decodeHtmlEntities(title.rendered)}
-                    variant="compact"
-                  />
+
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <Calendar className="w-5 h-5 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+                      <div>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">Waktu</p>
+                        <p className="font-medium text-slate-900 dark:text-white">
+                          {isRutin ? `Setiap ${acf?.hari_kajian || ''}` : (tanggalKajianDisplay || formatTanggalIndo(acf?.tanggal_kajian))}
+                        </p>
+                        <p className="text-sm text-slate-600 dark:text-slate-400">
+                          {wktKeterangan}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <MapPin className="w-5 h-5 text-slate-400 mt-0.5 shrink-0" aria-hidden="true" />
+                      <div>
+                        <p className="text-sm text-slate-500 dark:text-slate-400">Lokasi</p>
+                        {finalMasjidSlug ? (
+                          <Link href={`/masjid/${finalMasjidSlug}`} className="font-medium text-[#093c96] dark:text-blue-400 hover:underline block">
+                            {finalMasjidName}
+                          </Link>
+                        ) : (
+                          <p className="font-medium text-slate-900 dark:text-white block">{finalMasjidName}</p>
+                        )}
+                        {finalMasjidAlamat && (
+                          <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{finalMasjidAlamat}</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                {acf?.catatan_faedah && (
-                  <div dir="ltr" className="mb-4 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 text-slate-800 dark:text-slate-200 text-sm leading-relaxed whitespace-pre-line text-left [unicode-bidi:plaintext]">
-                    {acf.catatan_faedah}
+                <div className="flex flex-wrap items-center gap-3">
+                  {!isSelesai && <CalendarButton kajian={kajian} masjid={finalMasjid} />}
+                  {!isSelesai && <CopyWhatsAppButton textToCopy={finalWhatsAppText} title={decodeHtmlEntities(title.rendered)} />}
+                  <ShareButton
+                    title={decodeHtmlEntities(title.rendered)}
+                    text={`Bersama: ${acf?.nama_ustadz ? decodeHtmlEntities(acf.nama_ustadz) : 'Asatidz'}\nLokasi: ${finalMasjidName}\nWaktu: ${isRutin ? 'Setiap ' + (acf?.hari_kajian || '') : (tanggalKajianDisplay || formatTanggalIndo(acf?.tanggal_kajian))} jam ${acf?.jam_mulai || ''}`}
+                    url=""
+                  />
+                </div>
+              </div>
+            }
+            tab2Content={
+              <div className="space-y-8">
+                {/* Deskripsi Kajian / Catatan Faedah */}
+                {isSelesai ? (
+                  catatanFaedahText ? (
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-xs">
+                          <Book className="w-4 h-4" aria-hidden="true" />
+                        </div>
+                        <h2 className="font-bold text-lg text-slate-900 dark:text-white">
+                          Catatan &amp; Ringkasan Faedah Kajian
+                        </h2>
+                      </div>
+                      <div dir="ltr" className="p-5 sm:p-6 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-sm sm:text-base text-slate-800 dark:text-slate-200 whitespace-pre-line leading-relaxed font-sans text-left [unicode-bidi:plaintext]">
+                        {catatanFaedahText}
+                      </div>
+                    </div>
+                  ) : null
+                ) : (
+                  (content.rendered || acf?.catatan_faedah) ? (
+                    <div>
+                      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                        <div className="flex items-center gap-2">
+                          <div className="p-2 rounded-xl bg-emerald-600 text-white shadow-xs">
+                            <MessageSquareShare className="w-4 h-4" aria-hidden="true" />
+                          </div>
+                          <h2 className="font-bold text-lg text-slate-900 dark:text-white">
+                            Deskripsi &amp; Teks Siaran WhatsApp
+                          </h2>
+                        </div>
+                        <CopyWhatsAppButton
+                          textToCopy={finalWhatsAppText}
+                          title={decodeHtmlEntities(title.rendered)}
+                          variant="compact"
+                        />
+                      </div>
+
+                      {acf?.catatan_faedah && (
+                        <div dir="ltr" className="mb-4 p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-900/50 text-slate-800 dark:text-slate-200 text-sm leading-relaxed whitespace-pre-line text-left [unicode-bidi:plaintext]">
+                          {acf.catatan_faedah}
+                        </div>
+                      )}
+
+                      {rawContentText.trim() && (
+                        <div
+                          dir="ltr"
+                          className="p-4 sm:p-6 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-sm sm:text-base text-slate-800 dark:text-slate-200 space-y-4 leading-relaxed font-sans break-words text-left [unicode-bidi:plaintext] [&_strong]:font-bold [&_strong]:text-slate-900 dark:[&_strong]:text-white [&_em]:italic [&_del]:line-through"
+                          dangerouslySetInnerHTML={{ __html: formatWhatsAppText(rawContentText) }}
+                        />
+                      )}
+                    </div>
+                  ) : null
+                )}
+
+                {/* Siaran Live / Streaming Kajian */}
+                {hasStreaming && (
+                  <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Video className="w-5 h-5 text-[#093c96] dark:text-blue-400" aria-hidden="true" />
+                      <h2 className="font-bold text-lg text-slate-900 dark:text-white">
+                        {isSelesai ? 'Rekaman Video Kajian' : 'Siaran Live / Streaming Kajian'}
+                      </h2>
+                    </div>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 mb-4">
+                      {isSelesai
+                        ? 'Mari simak kembali rekaman dokumentasi dan pembahasan faedah ilmu dari kajian ini:'
+                        : 'Saksikan siaran langsung kajian melalui pemutar di bawah ini:'}
+                    </p>
+                    <KajianVideoPlayer url={acf?.link_streaming} title={`Video Kajian: ${decodeHtmlEntities(title.rendered)}`} />
                   </div>
                 )}
 
-                {rawContentText.trim() && (
-                  <div
-                    dir="ltr"
-                    className="p-4 sm:p-6 bg-slate-50 dark:bg-slate-900/60 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-sm sm:text-base text-slate-800 dark:text-slate-200 space-y-4 leading-relaxed font-sans break-words text-left [unicode-bidi:plaintext] [&_strong]:font-bold [&_strong]:text-slate-900 dark:[&_strong]:text-white [&_em]:italic [&_del]:line-through"
-                    dangerouslySetInnerHTML={{ __html: formatWhatsAppText(rawContentText) }}
-                  />
-                )}
+                {/* Card Masjid Tempat Kajian Berlangsung */}
+                <div className="pt-6 border-t border-slate-200 dark:border-slate-800">
+                  <h2 className="font-bold text-lg text-slate-900 dark:text-white mb-3">
+                    Masjid Penyelenggara
+                  </h2>
+                  <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="flex items-start gap-3.5">
+                      <div className="p-3 rounded-xl bg-[#093c96]/10 text-[#093c96] dark:bg-blue-900/30 dark:text-blue-400 shrink-0">
+                        <Building2 className="w-6 h-6" aria-hidden="true" />
+                      </div>
+                      <div>
+                        <p className="font-bold text-slate-900 dark:text-white">{finalMasjidName}</p>
+                        {finalMasjidAlamat && (
+                          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">{finalMasjidAlamat}</p>
+                        )}
+                        {finalKotaKabupaten && (
+                          <span className="inline-block mt-2 text-xs font-medium px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-300">
+                            {finalKotaKabupaten}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    {finalMasjidSlug && (
+                      <Link
+                        href={`/masjid/${finalMasjidSlug}`}
+                        className="inline-flex items-center justify-center gap-2 px-4 py-2.5 min-h-[48px] rounded-xl bg-[#093c96] hover:bg-[#072a6b] text-white text-sm font-semibold transition-colors shrink-0"
+                      >
+                        <span>Lihat Profil Masjid</span>
+                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      </Link>
+                    )}
+                  </div>
+                </div>
               </div>
-            ) : null
-          )}
+            }
+          />
         </div>
       </div>
     </div>
