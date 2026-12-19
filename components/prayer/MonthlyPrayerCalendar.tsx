@@ -198,7 +198,7 @@ export function MonthlyPrayerCalendar({
             </h1>
             <p className="text-blue-100/90 text-sm max-w-2xl leading-relaxed flex items-center gap-1.5">
               <MapPin className="w-4 h-4 shrink-0 text-blue-300" />
-              <span>Wilayah {region}, Banten dan sekitarnya (WIB / UTC+7)</span>
+              <span>Wilayah {region}, Provinsi Banten (WIB / UTC+7)</span>
             </p>
           </div>
 
@@ -486,8 +486,7 @@ export function MonthlyPrayerCalendar({
           <div className="flex items-start gap-1.5">
             <Info className="w-4 h-4 text-[#093c96] dark:text-blue-400 shrink-0 mt-0.5 print:hidden" />
             <p className="leading-relaxed">
-              <strong>Sumber Data:</strong> Jadwal shalat resmi Bimas Islam Kemenag RI via MyQuran API (tersinkronisasi hisab aplikasi HijrahApp) dengan perlindungan fallback kalkulasi lokal Adhan.
-              Waktu sholat berlaku untuk wilayah {region} dan sekitarnya (WIB).
+              <strong>Sumber Data:</strong> Jadwal sholat mengacu pada data Bimas Islam Kemenag RI melalui MyQuran API, dengan perhitungan lokal sebagai cadangan. Waktu berlaku untuk wilayah {region} (WIB).
             </p>
           </div>
           <p className="text-[11px] text-slate-400 dark:text-slate-500">

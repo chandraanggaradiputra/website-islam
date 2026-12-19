@@ -151,7 +151,7 @@ export function PrayerTimesWidget() {
 
   const handleLocateMe = () => {
     if (!navigator.geolocation) {
-      showToast('Browser Anda tidak mendukung deteksi lokasi otomatis.', 'error');
+      showToast('Peramban Antum tidak mendukung deteksi lokasi otomatis.', 'error');
       return;
     }
 
@@ -262,7 +262,7 @@ export function PrayerTimesWidget() {
           href="/jadwal-sholat"
           className="inline-flex items-center gap-1 text-xs font-semibold text-white bg-white/15 hover:bg-white/25 px-3.5 py-2 rounded-lg transition-colors group min-h-[44px]"
         >
-          <span>Lihat Jadwal 1 Bulan Penuh</span>
+          <span>Lihat Jadwal Bulanan</span>
           <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" />
         </Link>
       </div>

@@ -40,10 +40,10 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
 
   return {
     title: `Jadwal Sholat & Imsakiyah Kota Serang ${namaBulan} ${validTahun} - Kemenag RI`,
-    description: `Jadwal waktu sholat, imsak, terbit, dhuha, subuh, dzuhur, ashar, maghrib, dan isya sebulan penuh untuk wilayah Kota Serang, Banten bulan ${namaBulan} ${validTahun} resmi standar Bimas Islam Kemenag RI.`,
+    description: `Jadwal waktu sholat dan imsakiyah Kota Serang, Banten bulan ${namaBulan} ${validTahun} sesuai standar Bimas Islam Kemenag RI.`,
     openGraph: {
       title: `Jadwal Sholat & Imsakiyah Kota Serang ${namaBulan} ${validTahun}`,
-      description: `Jadwal sholat 1 bulan penuh wilayah Kota Serang, Banten standar Bimas Islam Kemenag RI. Dilengkapi fitur cetak PDF dan jadwal hari ini.`,
+      description: `Jadwal sholat bulanan Kota Serang, Banten standar Bimas Islam Kemenag RI, lengkap dengan opsi cetak PDF.`,
     },
   };
 }
