@@ -27,10 +27,10 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: "Banten Mengaji | Direktori Masjid & Jadwal Kajian Sunnah Banten",
+    default: "Banten Mengaji | Jadwal Kajian Sunnah & Direktori Masjid",
     template: "%s - Banten Mengaji",
   },
-  description: "Pusat informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di seluruh Provinsi Banten.",
+  description: "Informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di Provinsi Banten.",
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'https://banten-mengaji.vercel.app'),
   manifest: '/manifest.webmanifest',
   appleWebApp: {
@@ -50,21 +50,21 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'id_ID',
     siteName: 'Banten Mengaji',
-    title: 'Banten Mengaji | Direktori Masjid & Jadwal Kajian Sunnah Banten',
-    description: 'Pusat informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di seluruh Provinsi Banten.',
+    title: 'Banten Mengaji | Jadwal Kajian Sunnah & Direktori Masjid',
+    description: 'Informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di Provinsi Banten.',
     images: [
       {
         url: '/og-banten-mengaji.png',
         width: 1200,
         height: 630,
-        alt: 'Banten Mengaji - Jadwal Kajian Sunnah & Direktori Masjid Banten',
+        alt: 'Banten Mengaji - Jadwal Kajian Sunnah & Direktori Masjid',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Banten Mengaji | Direktori Masjid & Jadwal Kajian Sunnah Banten',
-    description: 'Pusat informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di seluruh Provinsi Banten.',
+    title: 'Banten Mengaji | Jadwal Kajian Sunnah & Direktori Masjid',
+    description: 'Informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di Provinsi Banten.',
     images: ['/og-banten-mengaji.png'],
   },
 };

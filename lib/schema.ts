@@ -12,7 +12,7 @@ export function getWebSiteJsonLd() {
     '@type': 'WebSite',
     name: 'Banten Mengaji',
     url: BASE_URL,
-    description: 'Portal Informasi Direktori Masjid & Jadwal Kajian Islam Bermanhaj Salaf se-Provinsi Banten',
+    description: 'Informasi jadwal kajian Islam bermanhaj Salafus Shalih dan direktori masjid di Provinsi Banten.',
     inLanguage: 'id-ID',
     publisher: {
       '@type': 'Organization',
@@ -150,12 +150,12 @@ export function getPanduanDkmJsonLd() {
       {
         '@type': 'HowToStep',
         name: 'Langkah 5: Syiar Otomatis ke Jamaah',
-        text: 'Jadwal kajian otomatis terbit di beranda, direktori kajian, serta terindeks oleh mesin pencari AI.',
+        text: 'Jadwal kajian otomatis tampil di beranda dan direktori kajian.',
       },
       {
         '@type': 'HowToStep',
         name: 'Langkah 6: Input Catatan Faedah & Rekaman Video',
-        text: 'Setelah kajian selesai diselenggarakan, pengurus DKM mendokumentasikan intisari faedah ilmu dan tautan rekaman video agar otomatis terbit di direktori publik Faedah Kajian.',
+        text: 'Setelah kajian selesai, pengurus DKM dapat mengisi ringkasan faedah dan tautan rekaman video untuk ditampilkan di halaman Faedah Kajian.',
         url: `${BASE_URL}/artikel`,
       },
     ],

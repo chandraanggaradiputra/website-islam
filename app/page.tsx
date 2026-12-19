@@ -101,7 +101,7 @@ export default async function Home() {
   return (
     <div className="space-y-10">
       {/* Heading 1 Utama Tingkat Halaman (Aksesibilitas Screen Reader) */}
-      <h1 className="sr-only">Banten Mengaji, Portal Dakwah Sunnah Banten</h1>
+      <h1 className="sr-only">Banten Mengaji: Jadwal Kajian Sunnah dan Direktori Masjid</h1>
 
       {/* Seksi Waktu Sholat */}
       <section aria-labelledby="sec-sholat">
@@ -117,13 +117,13 @@ export default async function Home() {
           id="sec-kajian"
           title="Kajian Terdekat"
           href="/jadwal-kajian"
-          srContext="Daftar Jadwal Kajian Terdekat"
-          linkText="Jadwal Kajian"
+          srContext="kajian terdekat"
+          linkText="Lihat semua"
         />
 
         {kajianList === null ? (
           <StateBox error>
-            Gagal memuat jadwal kajian terbaru. Silakan coba muat ulang halaman beberapa saat lagi.
+            Gagal memuat jadwal kajian. Silakan muat ulang halaman beberapa saat lagi.
           </StateBox>
         ) : activeKajian.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -133,7 +133,7 @@ export default async function Home() {
           </div>
         ) : (
           <StateBox>
-            Belum ada jadwal kajian terbaru saat ini.
+            Belum ada jadwal kajian yang tersedia.
           </StateBox>
         )}
       </section>
@@ -144,13 +144,13 @@ export default async function Home() {
           id="sec-masjid"
           title="Direktori Masjid"
           href="/masjid"
-          srContext="Direktori Masjid Sunnah Banten"
-          linkText="Semua Masjid"
+          srContext="masjid di Banten"
+          linkText="Lihat semua masjid"
         />
 
         {masjidList === null ? (
           <StateBox error>
-            Gagal memuat direktori masjid. Silakan coba muat ulang halaman beberapa saat lagi.
+            Gagal memuat daftar masjid. Silakan muat ulang halaman beberapa saat lagi.
           </StateBox>
         ) : featuredMasjid.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -160,7 +160,7 @@ export default async function Home() {
           </div>
         ) : (
           <StateBox>
-            Belum ada data masjid yang terdaftar.
+            Belum ada masjid yang terdaftar.
           </StateBox>
         )}
       </section>
@@ -171,13 +171,13 @@ export default async function Home() {
           id="sec-artikel"
           title="Artikel Terbaru"
           href="/artikel"
-          srContext="Katalog Direktori Mutiara Faedah Kajian"
-          linkText="Semua Faedah"
+          srContext="catatan kajian"
+          linkText="Semua artikel & faedah"
         />
 
         {artikelList === null ? (
           <StateBox error>
-            Gagal memuat mutiara faedah & artikel terbaru. Silakan coba muat ulang halaman beberapa saat lagi.
+            Gagal memuat artikel dan faedah kajian. Silakan muat ulang halaman beberapa saat lagi.
           </StateBox>
         ) : latestArtikel.length > 0 ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -204,7 +204,7 @@ export default async function Home() {
           </div>
         ) : (
           <StateBox>
-            Belum ada artikel atau mutiara faedah terbaru.
+            Belum ada artikel atau catatan faedah.
           </StateBox>
         )}
       </section>

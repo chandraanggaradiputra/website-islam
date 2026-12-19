@@ -27,7 +27,7 @@ export function Footer() {
               </span>
             </div>
             <p className={clsx('text-slate-600', 'dark:text-slate-400', 'text-sm', 'leading-relaxed')}>
-              Pusat informasi jadwal kajian ilmiah Islam bermanhaj Salafus Shalih, direktori masjid sunnah, dan faedah tholabul &apos;ilmi di wilayah Provinsi Banten dan sekitarnya.
+              Informasi jadwal kajian bermanhaj Salafus Shalih dan direktori masjid di Provinsi Banten.
             </p>
             <div className={clsx('flex', 'items-center', 'gap-2', 'text-slate-500', 'text-xs')}>
               <MapPin className={clsx('w-4', 'h-4', 'text-[#093c96]', 'dark:text-blue-400')} aria-hidden="true" />
@@ -63,7 +63,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/artikel" className={clsx('hover:text-[#093c96]', 'dark:hover:text-blue-400', 'transition-colors')}>
-                  Artikel & Faedah Ilmiah
+                  Artikel & Faedah
                 </Link>
               </li>
               <li>
@@ -99,7 +99,7 @@ export function Footer() {
               Informasi & Kontak
             </h4>
             <p className={clsx('text-slate-500', 'dark:text-slate-400', 'text-xs')}>
-              Ingin mendaftarkan jadwal kajian rutin DKM atau konfirmasi infaq dakwah?
+              Ingin mendaftarkan jadwal kajian DKM atau konfirmasi infaq?
             </p>
             <div className={clsx('space-y-2', 'pt-1', 'text-sm')}>
               <a
@@ -125,10 +125,10 @@ export function Footer() {
         {/* Bottom Copyright Bar */}
         <div className={clsx('mt-12', 'pt-6', 'border-slate-200/80', 'dark:border-slate-800', 'border-t', 'text-slate-500', 'dark:text-slate-400', 'text-xs', 'text-center', 'space-y-2')}>
           <p className={clsx('flex', 'flex-wrap', 'justify-center', 'items-center', 'gap-1')}>
-            <span>© 2026 Banten Mengaji. All rights reserved.</span>
+            <span>© 2026 Banten Mengaji. Seluruh hak cipta dilindungi.</span>
             <span>•</span>
-            <span className={clsx('inline-flex', 'items-center', 'gap-1')}>
-              Dikembangkan oleh
+            <span>
+              Dikembangkan oleh{' '}
               <a
                 href="https://maschandigital.id"
                 target="_blank"

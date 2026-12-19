@@ -119,7 +119,7 @@ export function Header() {
                 className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-red-950/40 transition-colors shadow-sm whitespace-nowrap cursor-pointer"
               >
                 <LogOut className="h-3.5 w-3.5" />
-                <span className="sr-only lg:not-sr-only lg:inline-block">Logout</span>
+                <span className="sr-only lg:not-sr-only lg:inline-block">Keluar</span>
               </button>
             </div>
           )}
@@ -204,7 +204,7 @@ export function Header() {
 
           <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
             <span className="inline-flex rounded-full h-2 w-2 bg-emerald-500 shrink-0" aria-hidden="true" />
-            <span>Syiar Dakwah Salafiyah se-Provinsi Banten</span>
+            <span>Kajian Sunnah &amp; Direktori Masjid se-Banten</span>
           </div>
         </div>
       </div>
