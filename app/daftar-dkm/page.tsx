@@ -3,8 +3,8 @@ import { getMasjidList, getKecamatanTerms } from '@/lib/wordpress';
 import { DaftarDKMForm } from '@/components/dashboard/DaftarDKMForm';
 
 export const metadata: Metadata = {
-  title: 'Pendaftaran DKM - Banten Mengaji',
-  description: 'Daftarkan diri Anda untuk mengelola jadwal kajian dan profil masjid secara mandiri melalui Dashboard DKM.',
+  title: 'Pendaftaran DKM',
+  description: 'Daftarkan akun pengurus DKM untuk mengelola jadwal kajian dan profil masjid secara mandiri.',
 };
 
 export default async function DaftarDKMPage() {
@@ -18,7 +18,7 @@ export default async function DaftarDKMPage() {
       <div className="mb-8 border-b border-slate-200 dark:border-slate-800 pb-6">
         <h1 className="text-3xl font-bold text-slate-900 dark:text-white mb-2">Pendaftaran DKM</h1>
         <p className="text-slate-500 dark:text-slate-400">
-          Daftarkan diri Anda untuk mengelola jadwal kajian dan profil masjid secara mandiri melalui Dashboard DKM.
+          Daftarkan akun pengurus DKM untuk mengelola jadwal kajian dan profil masjid secara mandiri.
         </p>
       </div>
 

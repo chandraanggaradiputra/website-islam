@@ -48,7 +48,7 @@ const dkmSchema = z
     confirmPassword: z.string().min(6, 'Konfirmasi password minimal 6 karakter'),
     noWhatsapp: z.string().min(10, 'Nomor WhatsApp minimal 10 digit'),
     kotaKabupaten: z.string().min(1, 'Pilih kota/kabupaten asal masjid'),
-    masjidOption: z.string().min(1, 'Pilih masjid yang Anda kelola'),
+    masjidOption: z.string().min(1, 'Pilih masjid yang Antum kelola'),
     // Field Tambahan jika Masjid Belum Terdaftar (NEW_MASJID)
     namaMasjidBaru: z.string().optional(),
     kecamatan: z.string().optional(),
@@ -291,7 +291,7 @@ export function DaftarDKMForm({ masjidList = [], kecamatanTerms = [] }: DaftarDK
           </p>
           <ul className="list-disc pl-4 space-y-1">
             <li>Admin akan meninjau data masjid dan keaslian data kontak DKM.</li>
-            <li>Saat disetujui, akun pengurus DKM Anda akan otomatis diaktifkan dengan email dan password yang Anda daftarkan.</li>
+            <li>Setelah disetujui, akun DKM Antum akan aktif menggunakan email dan kata sandi yang didaftarkan.</li>
           </ul>
         </div>
         <button
@@ -752,7 +752,7 @@ export function DaftarDKMForm({ masjidList = [], kecamatanTerms = [] }: DaftarDK
           <textarea
             {...register('catatan')}
             rows={3}
-            placeholder="Tuliskan amanah kepengurusan Anda di DKM atau rincian tambahan masjid..."
+            placeholder="Tuliskan jabatan di DKM atau informasi tambahan masjid..."
             className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3.5 text-sm text-slate-900 focus:border-[#093c96] focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:border-blue-500 transition-colors"
           />
         </div>
