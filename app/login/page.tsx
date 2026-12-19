@@ -48,10 +48,10 @@ export default function LoginPage() {
     <div className="mx-auto my-12 max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-8">
       <div className="mb-8 text-center">
         <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white mb-2">
-          Login Dashboard
+          Masuk ke Dasbor
         </h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Silakan masuk dengan akun Admin atau DKM Masjid.
+          Masuk menggunakan akun Admin atau pengurus DKM.
         </p>
       </div>
 
@@ -73,7 +73,7 @@ export default function LoginPage() {
               id="username"
               type="text"
               {...register('username')}
-              placeholder="Masukkan username..."
+              placeholder="Masukkan username"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-3.5 text-sm text-slate-900 focus:border-[#093c96] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
           </div>
@@ -100,7 +100,7 @@ export default function LoginPage() {
               id="password"
               {...register('password')}
               type={showPassword ? 'text' : 'password'}
-              placeholder="Masukkan password Anda..."
+              placeholder="Masukkan password"
               className="w-full rounded-xl border border-slate-200 bg-slate-50 py-2.5 pl-9 pr-10 text-sm text-slate-900 focus:border-[#093c96] focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
             />
             <button

@@ -1,7 +1,7 @@
 import { ShieldCheck, Database, EyeOff, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Kebijakan Privasi - Banten Mengaji',
+  title: 'Kebijakan Privasi',
   description: 'Kebijakan privasi dan perlindungan data pengguna dan pengurus DKM di portal Banten Mengaji.',
 };
 
@@ -18,7 +18,7 @@ export default function KebijakanPrivasiPage() {
           Kebijakan Privasi
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Terakhir diperbarui: 29 Agustus 2026. Kami berkomitmen penuh untuk menjaga amanah data dan privasi seluruh jamaah serta pengurus DKM.
+          Terakhir diperbarui: 29 Agustus 2026. Penjelasan mengenai pengumpulan, penggunaan, dan perlindungan data di Banten Mengaji.
         </p>
       </div>
 
@@ -36,7 +36,7 @@ export default function KebijakanPrivasiPage() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed pl-9">
-            Dalam rangka memberikan layanan publikasi jadwal kajian yang terverifikasi, portal <strong>Banten Mengaji</strong> mengumpulkan informasi tertentu:
+            Untuk mengelola publikasi jadwal kajian, kami mengumpulkan data berikut:
           </p>
           <ul className="space-y-2.5 pl-9 text-sm">
             <li className="flex items-start gap-2.5">
@@ -67,7 +67,7 @@ export default function KebijakanPrivasiPage() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed pl-9">
-            Kami memegang teguh prinsip amanah dalam mengelola data:
+            Penggunaan dan perlindungan data di Banten Mengaji mengikuti ketentuan berikut:
           </p>
           <ul className="space-y-2.5 pl-9 text-sm">
             <li className="flex items-start gap-2.5">
@@ -85,7 +85,7 @@ export default function KebijakanPrivasiPage() {
             <li className="flex items-start gap-2.5">
               <EyeOff className="h-4 w-4 text-indigo-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Enkripsi Sandi:</strong> Kata sandi akun DKM dan Admin dienkripsi secara ketat melalui sistem autentikasi server portal Banten Mengaji & standar keamanan industri.
+                <strong>Enkripsi Sandi:</strong> Kata sandi akun DKM dan Admin disimpan dalam bentuk terenkripsi melalui sistem autentikasi server kami.
               </span>
             </li>
           </ul>
@@ -107,11 +107,11 @@ export default function KebijakanPrivasiPage() {
             Portal ini menggunakan cookie sesi yang aman <em>(HTTP-only cookies)</em> khusus untuk:
           </p>
           <ul className="space-y-2 pl-9 text-sm list-disc list-inside">
-            <li>Menyimpan token autentikasi sesi saat DKM atau Admin masuk ke area dashboard pengurus.</li>
-            <li>Menyimpan preferensi tema tampilan (Mode Terang / Mode Gelap) di peramban Anda.</li>
+            <li>Menyimpan token autentikasi sesi saat DKM atau Admin masuk ke dasbor pengurus.</li>
+            <li>Menyimpan preferensi tema tampilan (Mode Terang atau Mode Gelap) di peramban Antum.</li>
           </ul>
           <p className="text-xs text-slate-500 dark:text-slate-400 pl-9">
-            * Kami tidak menggunakan cookie pelacak pihak ketiga (*third-party advertising trackers*).
+            Kami tidak menggunakan cookie pelacak iklan pihak ketiga.
           </p>
         </section>
 
@@ -140,7 +140,7 @@ export default function KebijakanPrivasiPage() {
             Pertanyaan Privasi & Keamanan
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Jika Anda memiliki pertanyaan mengenai kebijakan privasi ini atau ingin melakukan permintaan terkait data, silakan hubungi kami via email:{' '}
+            Jika Antum memiliki pertanyaan mengenai kebijakan ini atau ingin mengajukan permintaan terkait data, silakan hubungi kami melalui email:{' '}
             <a
               href="mailto:admin@maschandigital.id"
               className="font-semibold text-[#093c96] dark:text-blue-400 hover:underline"

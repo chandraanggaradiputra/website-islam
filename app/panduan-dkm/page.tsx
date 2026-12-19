@@ -18,7 +18,7 @@ import { JsonLd } from '@/components/seo/JsonLd';
 import { getPanduanDkmJsonLd } from '@/lib/schema';
 
 export const metadata: Metadata = {
-  title: 'Panduan Layanan DKM Masjid | Banten Mengaji',
+  title: 'Panduan Layanan DKM Masjid',
   description: 'Tata cara pendaftaran masjid dan pengelolaan jadwal kajian Islam di portal Banten Mengaji.',
 };
 
@@ -35,7 +35,7 @@ export default function PanduanDKMPage() {
             Panduan Layanan & Dasbor DKM Masjid
           </h1>
           <p className="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
-            Panduan lengkap pendaftaran profil masjid dan pengelolaan jadwal kajian dakwah di Banten Mengaji.
+            Langkah pendaftaran masjid dan pengelolaan jadwal kajian untuk pengurus DKM.
           </p>
         </div>
 
@@ -69,7 +69,7 @@ export default function PanduanDKMPage() {
               <div>
                 <h3 className="text-xl font-bold text-slate-900 dark:text-white">Langkah 2: Proses Verifikasi Super Admin</h3>
                 <p className="text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
-                  Tim Banten Mengaji memvalidasi data masjid demi menjaga keabsahan informasi dakwah sunnah se-Provinsi Banten.
+                  Kami memeriksa data masjid untuk memastikan keakuratan informasi kajian di Provinsi Banten.
                 </p>
               </div>
             </div>
@@ -135,7 +135,7 @@ export default function PanduanDKMPage() {
                   Panduan Pasang Aplikasi (PWA Banten Mengaji)
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                  Akses informasi kajian dan jadwal sholat tanpa repot membuka browser setiap kali. Aplikasi PWA ini sangat ringan, responsif, dan hemat kuota.
+                  Buka jadwal kajian dan waktu sholat langsung dari layar utama ponsel tanpa membuka peramban setiap kali.
                 </p>
               </div>
             </div>
@@ -153,7 +153,7 @@ export default function PanduanDKMPage() {
                   <li>Buka website <span className="font-semibold text-slate-800 dark:text-slate-200">bantenmengaji.id</span> di Google Chrome.</li>
                   <li>Tunggu banner instalasi muncul di bilah bawah layar, lalu ketuk tombol <span className="font-semibold text-[#093c96] dark:text-blue-400">&quot;Pasang Sekarang&quot;</span>.</li>
                   <li>Atau ketuk menu titik tiga (<span className="font-semibold">⋮</span>) di kanan atas, lalu pilih <span className="font-semibold text-slate-800 dark:text-slate-200">&quot;Tambahkan ke Layar Utama&quot;</span> / <span className="font-semibold text-slate-800 dark:text-slate-200">&quot;Instal Aplikasi&quot;</span>.</li>
-                  <li>Ikon aplikasi Banten Mengaji siap digunakan langsung dari layar utama handphone Anda.</li>
+                  <li>Ikon Banten Mengaji akan muncul di layar utama ponsel Antum.</li>
                 </ol>
               </div>
 
@@ -177,7 +177,7 @@ export default function PanduanDKMPage() {
             <div className="mt-6 p-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-900/40 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-3">
               <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 shrink-0" aria-hidden="true" />
               <span>
-                <strong>Keunggulan PWA:</strong> Tidak membebani memori smartphone, tidak perlu update manual lewat toko aplikasi, dan memuat jadwal kajian secara instan.
+                <strong>Kelebihan PWA:</strong> Ringan di penyimpanan ponsel dan pembaruan berlangsung otomatis tanpa perlu mengunduh ulang.
               </span>
             </div>
           </div>
@@ -201,7 +201,7 @@ export default function PanduanDKMPage() {
                   Panduan Mengisi Catatan Faedah &amp; Rekaman Video Kajian Selesai
                 </h2>
                 <p className="text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-                  Setelah kajian terselenggara, dokumentasikan intisari pembahasan ilmu dan tautan rekaman siaran agar terus menjadi amal jariyah yang bermanfaat bagi kaum muslimin.
+                  Setelah kajian selesai, pengurus DKM dapat menuliskan ringkasan materi dan tautan rekaman agar tetap bermanfaat bagi jamaah.
                 </p>
               </div>
             </div>
@@ -215,7 +215,7 @@ export default function PanduanDKMPage() {
                 </div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">Akses Dasbor DKM</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Masuk ke <Link href="/dashboard/dkm" className="text-[#093c96] dark:text-blue-400 font-semibold hover:underline">/dashboard/dkm</Link> lalu gulir ke bagian <strong>Daftar Kajian Masjid</strong> Anda.
+                  Masuk ke <Link href="/dashboard/dkm" className="text-[#093c96] dark:text-blue-400 font-semibold hover:underline">/dashboard/dkm</Link> lalu buka bagian <strong>Daftar Kajian Masjid</strong> Antum.
                 </p>
               </div>
 
@@ -246,7 +246,7 @@ export default function PanduanDKMPage() {
                 <div className="w-8 h-8 rounded-lg bg-[#093c96] text-white flex items-center justify-center font-bold text-sm">
                   4
                 </div>
-                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Tuliskan Poin Mutiara Faedah</h3>
+                <h3 className="font-bold text-sm text-slate-900 dark:text-white">Tuliskan Ringkasan Faedah</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
                   Ketik intisari materi, dalil ayat &amp; hadits, rujukan kitab, atau kaidah aqidah/fiqih yang dipaparkan asatidz.
                 </p>
@@ -270,7 +270,7 @@ export default function PanduanDKMPage() {
                 </div>
                 <h3 className="font-bold text-sm text-slate-900 dark:text-white">Simpan &amp; Terbitkan</h3>
                 <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-                  Klik <strong>Simpan Catatan Faedah</strong>. Data langsung terbit di halaman detail kajian dan katalog direktori faedah.
+                  Klik <strong>Simpan Catatan Faedah</strong> agar ringkasan tampil di halaman kajian dan daftar faedah.
                 </p>
               </div>
             </div>
@@ -282,11 +282,11 @@ export default function PanduanDKMPage() {
                 <span>Otomatis Masuk ke Direktori Publik Faedah Kajian</span>
               </div>
               <p className="leading-relaxed text-emerald-800 dark:text-emerald-300 text-xs">
-                Setiap catatan faedah yang disimpan pengurus DKM otomatis dipublikasikan ke halaman detail arsip kajian dan masuk ke katalog direktori{' '}
+                Catatan faedah yang disimpan akan tampil di halaman arsip kajian dan daftar{' '}
                 <Link href="/artikel" className="font-bold underline hover:text-emerald-950 dark:hover:text-emerald-100">
                   Faedah Kajian (/artikel)
                 </Link>
-                . Ini menjadi sarana dakwah berkelanjutan bagi jamaah yang berhalangan hadir agar tetap dapat menimba faedah ilmu syar&apos;i.
+                , sehingga jamaah yang berhalangan hadir tetap dapat membaca ringkasannya.
               </p>
             </div>
 
@@ -297,9 +297,9 @@ export default function PanduanDKMPage() {
                 <span>Tips Menulis Catatan Faedah yang Nyaman Dibaca Jamaah</span>
               </div>
               <ul className="list-disc pl-5 space-y-1 text-slate-600 dark:text-slate-400 leading-relaxed">
-                <li><strong>Gunakan Format Berpoin:</strong> Tuliskan poin 1, 2, 3 agar intisari materi mudah dipahami di layar smartphone.</li>
-                <li><strong>Sertakan Rujukan Dalil:</strong> Cantumkan nama kitab, rujukan ayat Al-Qur&apos;an, atau riwayat hadits pokok yang dibahas asatidz.</li>
-                <li><strong>Nasihat Praktis:</strong> Sertakan kesimpulan hukum fiqih atau nasihat amalan sehari-hari yang dapat langsung diamalkan jamaah.</li>
+                <li>Gunakan format berpoin (1, 2, 3) agar ringkasan mudah dibaca di layar ponsel.</li>
+                <li>Cantumkan nama kitab, ayat Al-Qur&apos;an, atau hadits pokok yang dibahas pemateri.</li>
+                <li>Tutup dengan kesimpulan atau amalan praktis yang dapat diterapkan jamaah.</li>
               </ul>
             </div>
           </div>
@@ -309,7 +309,7 @@ export default function PanduanDKMPage() {
         <div className="grid sm:grid-cols-2 gap-6">
           <div className="bg-blue-50/60 dark:bg-blue-950/20 rounded-2xl p-6 sm:p-8 border border-blue-200/60 dark:border-blue-900/40 flex flex-col justify-center text-center items-center gap-4">
             <h3 className="text-xl font-bold text-slate-900 dark:text-white">Butuh Bantuan?</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400">Tim dukungan Banten Mengaji siap membantu proses pendaftaran dan publikasi kajian Anda.</p>
+            <p className="text-sm text-slate-600 dark:text-slate-400">Kami siap membantu proses pendaftaran dan publikasi kajian masjid Antum.</p>
             <a 
               href="https://wa.me/6282298148474" 
               target="_blank" 
@@ -322,8 +322,8 @@ export default function PanduanDKMPage() {
           </div>
 
           <div className="bg-white dark:bg-slate-900 shadow-sm rounded-2xl p-6 sm:p-8 border border-slate-200/60 dark:border-slate-800 flex flex-col justify-center text-center items-center gap-4">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white">Mulai Sebarkan Kebaikan</h3>
-            <p className="text-sm text-slate-600 dark:text-slate-400">Bergabunglah bersama kami mensyiarkan dakwah sunnah di Provinsi Banten.</p>
+            <h3 className="text-xl font-bold text-slate-900 dark:text-white">Daftarkan Masjid Antum</h3>
+            <p className="text-sm text-slate-600 dark:text-slate-400">Kelola jadwal kajian masjid secara mandiri di Banten Mengaji.</p>
             <div className="flex flex-col w-full gap-3 mt-2">
               <Link 
                 href="/daftar-dkm"

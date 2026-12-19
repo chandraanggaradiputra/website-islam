@@ -1,7 +1,7 @@
 import { Scale, AlertCircle, CheckCircle2 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Syarat & Ketentuan - Banten Mengaji',
+  title: 'Syarat & Ketentuan',
   description: 'Tata tertib dan ketentuan penggunaan portal Banten Mengaji bagi jamaah dan pengurus DKM.',
 };
 
@@ -18,7 +18,7 @@ export default function SyaratKetentuanPage() {
           Syarat & Ketentuan Penggunaan
         </h1>
         <p className="mt-2 text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-          Terakhir diperbarui: 29 Agustus 2026. Harap membaca tata tertib dan ketentuan penggunaan portal Banten Mengaji di bawah ini dengan seksama.
+          Terakhir diperbarui: 29 Agustus 2026. Ketentuan penggunaan layanan Banten Mengaji bagi jamaah dan pengurus DKM.
         </p>
       </div>
 
@@ -36,7 +36,7 @@ export default function SyaratKetentuanPage() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed pl-9">
-            Portal <strong>Banten Mengaji</strong> adalah media nirlaba independen yang bertujuan untuk memfasilitasi kaum muslimin dalam mendapatkan informasi jadwal kajian ilmiah Islam bermanhaj Salafus Shalih dan direktori masjid sunnah di Kota Serang, Banten, dan sekitarnya.
+            <strong>Banten Mengaji</strong> adalah portal nirlaba independen yang menyajikan informasi jadwal kajian Islam ilmiah bermanhaj Salafus Shalih dan direktori masjid di Provinsi Banten.
           </p>
           <p className="text-sm leading-relaxed pl-9">
             Dengan mengakses dan menggunakan portal ini, pengunjung maupun pengurus DKM menyatakan telah membaca, memahami, dan menyetujui seluruh ketentuan yang termaktub dalam halaman ini.
@@ -68,7 +68,7 @@ export default function SyaratKetentuanPage() {
             <li className="flex items-start gap-2.5">
               <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0 mt-0.5" />
               <span>
-                <strong>Kitab Rujukan Mu&apos;tabar:</strong> Pembahasan mengacu kepada kitab-kitab ulama Ahlus Sunnah wal Jama&apos;ah yang terpercaya.
+                <strong>Kitab Rujukan Mu&apos;tabar:</strong> Pembahasan mengacu pada kitab-kitab ulama Ahlus Sunnah wal Jama&apos;ah yang mu&apos;tabar.
               </span>
             </li>
             <li className="flex items-start gap-2.5">
@@ -93,7 +93,7 @@ export default function SyaratKetentuanPage() {
             </h2>
           </div>
           <p className="text-sm leading-relaxed pl-9">
-            Pengurus DKM yang memiliki hak akses dashboard berkewajiban:
+            Pengurus DKM yang memiliki akses dasbor berkewajiban:
           </p>
           <ul className="space-y-2 pl-9 text-sm list-disc list-inside">
             <li>Menjamin keakuratan informasi jadwal kajian, nama pemateri/ustadz, waktu, serta lokasi masjid penyelenggara.</li>
@@ -132,7 +132,7 @@ export default function SyaratKetentuanPage() {
             Pertanyaan & Informasi Lanjutan
           </h3>
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Jika ada pertanyaan mengenai Syarat & Ketentuan ini, silakan hubungi tim kami melalui WhatsApp di{' '}
+            Jika Antum memiliki pertanyaan mengenai ketentuan ini, silakan hubungi kami melalui WhatsApp di{' '}
             <a
               href="https://wa.me/6282298148474"
               target="_blank"
