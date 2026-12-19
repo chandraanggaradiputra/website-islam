@@ -76,7 +76,7 @@ export function InfaqModal({ masjid }: { masjid: WPMasjid }) {
             
             <div className="p-6">
               <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 text-center leading-relaxed">
-                Salurkan infaq terbaik Anda untuk operasional dan kemakmuran {title.rendered}.
+                Salurkan infaq Antum untuk operasional dan kemakmuran {title.rendered}.
               </p>
               
               <div className="bg-slate-50 dark:bg-slate-800 rounded-xl p-4 border border-slate-200 dark:border-slate-700 text-center mb-6">

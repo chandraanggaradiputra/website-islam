@@ -74,7 +74,7 @@ export default function DonasiPage() {
             Infaq Pengembangan Banten Mengaji
           </h1>
           <p className="text-blue-100 text-sm sm:text-base leading-relaxed">
-            Bantu operasional server, digitalisasi direktori masjid, dan penyebaran jadwal kajian ilmiah Islam bermanhaj Salafus Shalih di Kota Serang dan sekitarnya.
+            Dukungan infaq digunakan untuk biaya server dan pengelolaan informasi jadwal kajian serta direktori masjid di Provinsi Banten.
           </p>
         </div>
       </div>
@@ -108,7 +108,7 @@ export default function DonasiPage() {
           </h2>
         </div>
         <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
-          Silakan salurkan infaq dan donasi sukarela Anda melalui rekening bank syariah berikut:
+          Antum dapat menyalurkan infaq sukarela melalui rekening bank syariah berikut:
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
@@ -170,7 +170,7 @@ export default function DonasiPage() {
                     {isCopied ? (
                       <>
                         <Check className="h-4 w-4 text-white" />
-                        <span>Tersalin ke Clipboard!</span>
+                        <span>Nomor Rekening Tersalin</span>
                       </>
                     ) : (
                       <>
@@ -194,12 +194,12 @@ export default function DonasiPage() {
             <h3 className="font-bold text-base">Alokasi & Transparansi Infaq</h3>
           </div>
           <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-            Seluruh infaq yang masuk dialokasikan untuk pemeliharaan infrastruktur website, biaya domain & hosting, pengadaan modul integrasi API jadwal, serta biaya operasional tim pengembang relawan.
+            Seluruh infaq digunakan untuk biaya domain, hosting, pemeliharaan sistem, dan operasional tim pengembang.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950">
               <span className="font-semibold text-slate-800 dark:text-slate-200">Infrastruktur & Server</span>
-              <p className="text-slate-500 dark:text-slate-400 mt-0.5">Memastikan website selalu cepat & aktif 24/7.</p>
+              <p className="text-slate-500 dark:text-slate-400 mt-0.5">Menjaga website tetap stabil dan mudah diakses.</p>
             </div>
             <div className="rounded-xl border border-slate-100 bg-slate-50 p-3 text-xs dark:border-slate-800 dark:bg-slate-950">
               <span className="font-semibold text-slate-800 dark:text-slate-200">Pengembangan Fitur</span>
@@ -217,7 +217,7 @@ export default function DonasiPage() {
               Konfirmasi Infaq
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
-              Setelah mengirimkan infaq, Anda dapat mengonfirmasi kepada admin agar tercatat dalam pembukuan dakwah.
+              Setelah transfer, Antum dapat mengonfirmasi kepada kami agar tercatat dalam pembukuan.
             </p>
           </div>
 

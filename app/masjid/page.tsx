@@ -7,7 +7,7 @@ export const revalidate = 60;
 
 export const metadata: Metadata = {
   title: 'Direktori Masjid Sunnah di Banten',
-  description: 'Direktori lengkap masjid penyelenggara kajian Islam ilmiah bermanhaj Salaf di Kota Serang, Cilegon, Tangerang, Pandeglang, dan Lebak.',
+  description: 'Daftar masjid penyelenggara kajian Islam ilmiah bermanhaj Salaf di Provinsi Banten.',
   alternates: {
     canonical: '/masjid',
   },
@@ -25,7 +25,7 @@ export default async function MasjidPage() {
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="mb-8">
         <h1 className="text-3xl font-bold mb-2">Direktori Masjid Sunnah di Banten</h1>
-        <p className="text-slate-600 dark:text-slate-400">Temukan masjid-masjid sunnah di Serang, Cilegon, Tangerang, Pandeglang, Lebak, dan sekitarnya.</p>
+        <p className="text-slate-600 dark:text-slate-400">Daftar masjid penyelenggara kajian sunnah beserta alamat, fasilitas, dan tautan peta lokasi di Provinsi Banten.</p>
       </div>
 
       <MasjidFilter initialMasjid={masjidList} />
@@ -44,7 +44,7 @@ export default async function MasjidPage() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm text-slate-600 dark:text-slate-400">
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">Fasilitas &amp; Akses Jamaah</h2>
-            <p>Dilengkapi informasi fasilitas parkir, area khusus akhawat, serta tautan peta lokasi resmi masjid.</p>
+            <p>Tersedia informasi parkir, area khusus akhwat, dan tautan peta lokasi masjid.</p>
           </div>
           <div>
             <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-1">Pendaftaran DKM Masjid</h2>

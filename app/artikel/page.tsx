@@ -7,14 +7,14 @@ import { BookOpen, Calendar, ArrowRight } from 'lucide-react';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: 'Catatan & Ringkasan Faedah Kajian | Banten Mengaji',
-  description: "Kumpulan intisari ilmu syar'i dan faedah tholabul 'ilmi dari kajian Islam bermanhaj Salaf di masjid-masjid se-Provinsi Banten.",
+  title: 'Catatan & Faedah Kajian',
+  description: "Ringkasan ilmu syar'i dan catatan faedah dari kajian bermanhaj Salaf di masjid-masjid Provinsi Banten.",
   alternates: {
     canonical: '/artikel',
   },
   openGraph: {
-    title: 'Catatan & Ringkasan Faedah Kajian | Banten Mengaji',
-    description: "Kumpulan intisari ilmu syar'i dan faedah tholabul 'ilmi dari kajian Islam bermanhaj Salaf di masjid-masjid se-Provinsi Banten.",
+    title: 'Catatan & Faedah Kajian | Banten Mengaji',
+    description: "Ringkasan ilmu syar'i dan catatan faedah dari kajian bermanhaj Salaf di masjid-masjid Provinsi Banten.",
     url: '/artikel',
   },
 };
@@ -33,11 +33,11 @@ export default async function ArtikelFaedahPage() {
           </div>
 
           <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight leading-tight">
-            Catatan &amp; Ringkasan Faedah Kajian
+            Catatan &amp; Faedah Kajian
           </h1>
 
           <p className="text-sm sm:text-base text-blue-100/90 leading-relaxed font-normal">
-            Kumpulan intisari ilmu syar&apos;i dan faedah tholabul &apos;ilmi dari kajian Islam bermanhaj Salaf di masjid-masjid se-Provinsi Banten yang telah selesai diselenggarakan.
+            Ringkasan materi dan catatan faedah dari kajian bermanhaj Salaf yang telah berlangsung di Provinsi Banten.
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export default async function ArtikelFaedahPage() {
                 <BookOpen className="w-4 h-4" />
               </div>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white">
-                Daftar Ringkasan Faedah Terbaru ({faedahList.length})
+                Catatan Faedah ({faedahList.length})
               </h2>
             </div>
             <Link
@@ -86,7 +86,7 @@ export default async function ArtikelFaedahPage() {
           </h3>
 
           <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-6">
-            Pengurus DKM masjid se-Banten akan mengunggah ringkasan dan mutiara faedah setelah kajian selesai diselenggarakan. Silakan cek kembali secara berkala atau simak jadwal kajian mendatang.
+            Pengurus DKM akan mengunggah catatan faedah setelah kajian selesai. Antum dapat memeriksa kembali nanti atau melihat jadwal kajian mendatang.
           </p>
 
           <Link

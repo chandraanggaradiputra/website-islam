@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   }
 
   const plainTitle = masjid.title.rendered.replace(/<[^>]+>/g, '');
-  const description = masjid.acf.alamat_lengkap || `Jadwal dan informasi detail mengenai ${plainTitle}.`;
+  const description = masjid.acf.alamat_lengkap || `Profil, fasilitas, dan jadwal kajian di ${plainTitle}.`;
   
   return {
     title: plainTitle,
@@ -164,7 +164,7 @@ export default async function MasjidDetailPage({ params }: { params: Promise<{ s
               </div>
             ) : (
               <div className="bg-slate-50 dark:bg-slate-950 rounded-xl p-8 text-center text-slate-500">
-                Belum ada jadwal kajian yang terdaftar untuk masjid ini.
+                Belum ada jadwal kajian untuk masjid ini.
               </div>
             )}
           </div>

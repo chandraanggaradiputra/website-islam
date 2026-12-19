@@ -2,13 +2,13 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Donasi Operasional & Dakwah',
-  description: 'Salurkan infaq dan sedekah terbaik untuk mendukung operasional portal dakwah, direktori masjid, dan syiar kajian sunnah di Provinsi Banten.',
+  description: 'Salurkan infaq untuk mendukung operasional server dan pengembangan portal Banten Mengaji.',
   alternates: {
     canonical: '/donasi',
   },
   openGraph: {
-    title: 'Donasi Operasional & Dakwah | Banten Mengaji',
-    description: 'Dukung operasional portal informasi kajian sunnah dan direktori masjid di Provinsi Banten.',
+    title: 'Infaq Pengembangan Banten Mengaji',
+    description: 'Dukung operasional server dan pengembangan portal informasi kajian sunnah di Provinsi Banten.',
     url: '/donasi',
   },
 };

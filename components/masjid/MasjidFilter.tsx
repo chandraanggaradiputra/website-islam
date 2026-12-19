@@ -181,7 +181,7 @@ function MasjidFilterContent({
             Masjid tidak ditemukan
           </p>
           <p className="text-xs text-slate-400">
-            Belum ada data masjid yang sesuai dengan filter pencarian Anda.
+            Belum ada masjid yang sesuai dengan filter Antum.
           </p>
         </div>
       )}

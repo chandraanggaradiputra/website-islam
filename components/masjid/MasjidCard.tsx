@@ -40,10 +40,7 @@ export function MasjidCard({ masjid }: { masjid: WPMasjid }) {
             <Landmark className="w-5 h-5 text-slate-400/80 dark:text-slate-500/80" />
           </div>
           <div>
-            <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 line-clamp-1">
-              {title.rendered}
-            </span>
-            <span className="text-[11px] text-slate-500 dark:text-slate-400 block truncate">
+            <span className="text-xs font-medium text-slate-600 dark:text-slate-300 block truncate">
               {acf.kota_kabupaten || 'Provinsi Banten'}
             </span>
           </div>
