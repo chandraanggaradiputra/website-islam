@@ -259,7 +259,7 @@ export function BottomNav() {
                     Menu & Layanan Banten Mengaji
                   </h3>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400">
-                    Navigasi lengkap se-Provinsi Banten
+                    Navigasi halaman utama
                   </p>
                 </div>
               </div>
@@ -283,10 +283,10 @@ export function BottomNav() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-900 dark:text-white">
-                        Masuk atau Daftarkan Masjid Anda
+                        Masuk atau Daftarkan Masjid
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">
-                        Kelola jadwal kajian dan identitas masjid Anda di platform Banten Mengaji.
+                        Kelola jadwal kajian dan profil masjid Antum di Banten Mengaji.
                       </p>
                     </div>
                   </div>
@@ -297,7 +297,7 @@ export function BottomNav() {
                       className="flex items-center justify-center gap-1.5 rounded-xl bg-[#093c96] px-3.5 py-3 min-h-[48px] text-xs font-semibold text-white shadow-sm hover:bg-blue-800 transition-colors"
                     >
                       <LogIn className="h-4 w-4" />
-                      <span>Masuk / Login</span>
+                      <span>Masuk</span>
                     </Link>
                     <Link
                       href="/daftar-dkm"
@@ -357,7 +357,7 @@ export function BottomNav() {
                       className="flex items-center justify-center gap-1.5 rounded-xl border border-red-200 bg-red-50/80 px-3.5 py-3 min-h-[48px] text-xs font-semibold text-red-600 shadow-sm hover:bg-red-100 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-900/60 transition-colors cursor-pointer"
                     >
                       <LogOut className="h-4 w-4" />
-                      <span>Logout</span>
+                      <span>Keluar</span>
                     </button>
                   </div>
                 </div>
@@ -445,7 +445,7 @@ export function BottomNav() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
-                        Artikel & Faedah Ilmiah
+                        Artikel & Faedah
                       </p>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400">
                         Risalah tholabul &apos;ilmi bermanhaj salaf
@@ -522,7 +522,7 @@ export function BottomNav() {
                   Mas Chan Digital
                 </h4>
                 <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1">
-                  Temukan produk halal, busana muslim, buku & kitab sunnah, dan aneka usaha kaum muslimin di Provinsi Banten.
+                  Katalog produk halal, buku sunnah, dan usaha kaum muslimin di Banten.
                 </p>
               </a>
             </div>
@@ -547,7 +547,7 @@ export function BottomNav() {
                   onClick={() => setIsDrawerOpen(false)}
                   className="hover:text-slate-900 dark:hover:text-white transition-colors"
                 >
-                  Syarat Ketentuan
+                  Syarat & Ketentuan
                 </Link>
               </div>
             </div>

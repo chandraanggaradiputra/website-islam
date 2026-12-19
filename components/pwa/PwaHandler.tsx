@@ -141,7 +141,7 @@ export function PwaHandler() {
               Pasang Aplikasi Banten Mengaji
             </h3>
             <p className="text-xs text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
-              Akses jadwal kajian & waktu sholat lebih praktis langsung dari layar utama ponsel Anda.
+              Buka jadwal kajian dan waktu sholat langsung dari layar utama ponsel Antum.
             </p>
           </div>
         </div>
