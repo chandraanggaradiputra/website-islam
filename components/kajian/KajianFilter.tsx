@@ -211,7 +211,7 @@ function KajianFilterContent({
             <Video className="w-4 h-4" />
           </div>
           <p className="leading-relaxed">
-            Menampilkan rekaman video dan arsip faedah ilmu dari kajian-kajian sunnah yang telah selesai dilaksanakan di Provinsi Banten.
+            Rekaman video dan catatan faedah dari kajian yang telah selesai di Provinsi Banten.
           </p>
         </div>
       )}
@@ -310,8 +310,8 @@ function KajianFilterContent({
         <div className="rounded-2xl border border-dashed border-slate-300 p-12 text-center dark:border-slate-700">
           <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
             {activeTab === 'arsip'
-              ? 'Belum ada arsip rekaman kajian yang sesuai dengan filter pencarian Anda.'
-              : 'Tidak ada jadwal kajian mendatang yang sesuai dengan filter pencarian Anda.'}
+              ? 'Belum ada arsip kajian yang sesuai dengan filter Antum.'
+              : 'Belum ada jadwal kajian mendatang yang sesuai dengan filter Antum.'}
           </p>
         </div>
       )}

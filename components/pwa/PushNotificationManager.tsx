@@ -91,7 +91,7 @@ export function PushNotificationManager({
       if (permResult !== 'granted') {
         setFeedback({
           type: 'error',
-          message: 'Izin notifikasi belum diberikan. Silakan izinkan notifikasi pada peramban Anda.',
+          message: 'Izin notifikasi belum diberikan. Silakan aktifkan izin notifikasi di peramban Antum.',
         });
         setIsLoading(false);
         return;
@@ -245,13 +245,13 @@ export function PushNotificationManager({
             </div>
             <h3 className="font-bold text-base text-slate-900 dark:text-white mt-1">
               {isSubscribed
-                ? 'Perangkat Anda Terhubung ke Notifikasi Kajian'
+                ? 'Notifikasi Kajian Aktif di Perangkat Antum'
                 : 'Dapatkan Info Jadwal Kajian Sunnah Langsung di Ponsel'}
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1 leading-relaxed max-w-xl">
               {isSubscribed
-                ? 'Anda akan menerima pemberitahuan instan saat ada rilis jadwal baru, perubahan pemateri, atau rekaman kajian yang baru diunggah.'
-                : 'Nyalakan pemberitahuan instan tanpa membuka peramban agar Anda tidak ketinggalan jadwal kajian ilmiyyah di Provinsi Banten.'}
+                ? 'Antum akan menerima pemberitahuan saat ada jadwal baru, perubahan pemateri, atau rekaman kajian terbaru.'
+                : 'Aktifkan notifikasi agar Antum menerima pembaruan jadwal kajian di Provinsi Banten langsung di ponsel.'}
             </p>
           </div>
         </div>
